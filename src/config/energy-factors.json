@@ -1,0 +1,119 @@
+{
+  "settings": {
+    "electricityRateUsdPerKwh": 0.17,
+    "emissionsKgCo2ePerKwh": 0.386
+  },
+  "equivalencies": {
+    "smartphoneChargeWh": 12,
+    "ledBulbWattage": 9,
+    "microwaveWattage": 1100,
+    "evWhPerMile": 300,
+    "treeKgCo2ePerYear": 21.77
+  },
+  "activities": [
+    {
+      "key": "laptopHours",
+      "label": "Laptop use",
+      "unit": "hours",
+      "category": "COMPUTING",
+      "whPerUnit": 55,
+      "description": "Typical mixed-use laptop power draw."
+    },
+    {
+      "key": "desktopHours",
+      "label": "Desktop PC use",
+      "unit": "hours",
+      "category": "COMPUTING",
+      "whPerUnit": 160,
+      "description": "General desktop workstation usage."
+    },
+    {
+      "key": "gamingPcHours",
+      "label": "Gaming PC use",
+      "unit": "hours",
+      "category": "GAMING",
+      "whPerUnit": 450,
+      "description": "Gaming PC under active game load."
+    },
+    {
+      "key": "smartphoneCharges",
+      "label": "Smartphone charges",
+      "unit": "charges",
+      "category": "COMPUTING",
+      "whPerUnit": 12,
+      "description": "One full modern smartphone battery charge, including charger losses."
+    },
+    {
+      "key": "tabletHours",
+      "label": "Tablet use",
+      "unit": "hours",
+      "category": "COMPUTING",
+      "whPerUnit": 12,
+      "description": "Average active tablet power draw."
+    },
+    {
+      "key": "tvStreamingHours",
+      "label": "TV streaming",
+      "unit": "hours",
+      "category": "STREAMING",
+      "whPerUnit": 120,
+      "description": "Streaming on a television, including display power."
+    },
+    {
+      "key": "videoStreamingHours",
+      "label": "Video streaming",
+      "unit": "hours",
+      "category": "STREAMING",
+      "whPerUnit": 80,
+      "description": "Device and network estimate for video streaming."
+    },
+    {
+      "key": "videoGameHours",
+      "label": "Video game usage",
+      "unit": "hours",
+      "category": "GAMING",
+      "whPerUnit": 200,
+      "description": "Console or mid-range gaming session estimate."
+    },
+    {
+      "key": "chatGptPrompts",
+      "label": "ChatGPT prompts",
+      "unit": "prompts",
+      "category": "AI_USAGE",
+      "whPerUnit": 0.4,
+      "description": "Estimated marginal electricity per text prompt."
+    },
+    {
+      "key": "aiImageGenerations",
+      "label": "AI image generations",
+      "unit": "images",
+      "category": "AI_USAGE",
+      "whPerUnit": 3,
+      "description": "Estimated electricity per AI image generation."
+    },
+    {
+      "key": "aiVideoGenerations",
+      "label": "AI video generations",
+      "unit": "videos",
+      "category": "AI_USAGE",
+      "whPerUnit": 60,
+      "description": "Estimated electricity per short AI video generation."
+    },
+    {
+      "key": "microwaveMinutes",
+      "label": "Microwave use",
+      "unit": "minutes",
+      "category": "HOUSEHOLD",
+      "whPerUnit": 18.33,
+      "description": "1100 W microwave divided by minutes."
+    },
+    {
+      "key": "otherElectronicsHours",
+      "label": "Other electronics use",
+      "unit": "hours",
+      "category": "HOUSEHOLD",
+      "whPerUnit": 75,
+      "description": "Small mixed electronics estimate."
+    }
+  ]
+}

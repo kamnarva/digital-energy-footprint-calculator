@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digital Energy Footprint Calculator</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f7fa;
+        --panel: rgba(255, 255, 255, 0.92);
+        --text: #17202a;
+        --muted: #5f6b76;
+        --line: #dce3ea;
+        --ocean: #116466;
+        --leaf: #2f855a;
+        --solar: #f2b84b;
+        --coral: #d95d39;
+        --slate: #657786;
+        --shadow: 0 24px 70px rgba(23, 32, 42, 0.1);
+      }
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #101418;
+        --panel: rgba(19, 24, 29, 0.92);
+        --text: #f5f7fa;
+        --muted: #a9b4bf;
+        --line: #28313a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 0 0, rgba(47, 133, 90, 0.16), transparent 28rem),
+          radial-gradient(circle at 100% 10%, rgba(242, 184, 75, 0.18), transparent 24rem),
+          var(--bg);
+        color: var(--text);
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        border-bottom: 1px solid var(--line);
+        background: color-mix(in srgb, var(--panel) 86%, transparent);
+        backdrop-filter: blur(16px);
+      }
+      .bar, main {
+        width: min(1200px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+      .logo {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 8px;
+        background: var(--ocean);
+        color: white;
+        font-weight: 800;
+      }
+      h1, h2, h3, p { margin: 0; }
+      h1 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1; letter-spacing: 0; }
+      h2 { font-size: 1.15rem; }
+      main {
+        display: grid;
+        grid-template-columns: 420px minmax(0, 1fr);
+        gap: 24px;
+        padding: 24px 0;
+      }
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+        padding: 20px;
+      }
+      .stack { display: grid; gap: 20px; }
+      .eyebrow {
+        color: var(--ocean);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 800;
+      }
+      [data-theme="dark"] .eyebrow { color: var(--solar); }
+      .lead { margin-top: 14px; color: var(--muted); line-height: 1.65; }
+      fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+      legend {
+        margin-bottom: 12px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 800;
+      }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      label { display: grid; gap: 7px; font-size: 0.9rem; font-weight: 650; }
+      label span { display: flex; justify-content: space-between; gap: 8px; }
+      small { color: var(--muted); font-weight: 500; }
+      input {
+        width: 100%;
+        height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: color-mix(in srgb, var(--panel) 72%, white);
+        color: var(--text);
+        padding: 0 11px;
+        font: inherit;
+      }
+      input:focus {
+        outline: 3px solid color-mix(in srgb, var(--ocean) 24%, transparent);
+        border-color: var(--ocean);
+      }
+      .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+      button, .button {
+        border: 0;
+        border-radius: 6px;
+        min-height: 42px;
+        padding: 0 15px;
+        background: var(--ocean);
+        color: white;
+        font: inherit;
+        font-weight: 750;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+      button.secondary, .button.secondary {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--text);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .stat, .equiv {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--panel) 82%, white);
+        padding: 16px;
+      }
+      .stat small { display: block; margin-bottom: 10px; }
+      .stat strong, .equiv strong {
+        display: block;
+        font-size: 1.45rem;
+        line-height: 1.1;
+      }
+      .stat p, .equiv p { margin-top: 7px; color: var(--muted); font-size: 0.9rem; }
+      .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+      .chart-wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 230px;
+        gap: 18px;
+        align-items: center;
+      }
+      .donut {
+        width: min(280px, 100%);
+        aspect-ratio: 1;
+        margin: 0 auto;
+        border-radius: 50%;
+        background: conic-gradient(var(--ocean) 0 20%, var(--solar) 20% 45%, var(--coral) 45% 65%, var(--leaf) 65% 88%, var(--slate) 88% 100%);
+        position: relative;
+      }
+      .donut::after {
+        content: "";
+        position: absolute;
+        inset: 25%;
+        border-radius: 50%;
+        background: var(--panel);
+        border: 1px solid var(--line);
+      }
+      .legend { display: grid; gap: 10px; }
+      .legend-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-radius: 6px;
+        background: color-mix(in srgb, var(--panel) 75%, var(--bg));
+        padding: 10px;
+        color: var(--muted);
+      }
+      .legend-row b { color: var(--text); font-weight: 700; }
+      .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-right: 8px; }
+      .equivs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+      th, td { padding: 12px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+      th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      .tabs { display: flex; gap: 8px; }
+      .hidden { display: none !important; }
+      @media (max-width: 980px) {
+        main { grid-template-columns: 1fr; }
+        .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .equivs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 620px) {
+        .grid, .stats, .equivs, .chart-wrap { grid-template-columns: 1fr; }
+        .bar { align-items: flex-start; }
+        .brand-sub { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <div class="logo">⚡</div>
+          <div>
+            <strong>Digital Energy Footprint</strong>
+            <div class="brand-sub"><small>Daily energy, cost, and carbon estimator</small></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="secondary" id="historyBtn" type="button">History</button>
+          <button class="secondary" id="themeBtn" type="button">Dark mode</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="stack" id="calculatorView">
+        <div class="panel">
+          <p class="eyebrow">Daily estimate</p>
+          <h1>Calculate your digital energy footprint.</h1>
+          <p class="lead">Enter one day of device, streaming, gaming, AI, and household use to estimate electricity, cost, carbon, and practical comparisons.</p>
+        </div>
+        <form class="panel" id="form">
+          <h2>Daily technology usage</h2>
+          <div id="fields" style="margin-top:18px"></div>
+          <div class="actions">
+            <button type="submit">Calculate My Digital Footprint</button>
+            <button class="secondary" id="resetBtn" type="button">Reset</button>
+          </div>
+        </form>
+      </section>
+      <section class="stack" id="resultsView">
+        <div class="stats" id="stats"></div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Breakdown by activity category</h2>
+            <div class="actions">
+              <button class="secondary" id="csvBtn" type="button">CSV</button>
+              <button class="secondary" id="pdfBtn" type="button">Print/PDF</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div class="donut" id="donut" aria-label="Energy category donut chart"></div>
+            <div class="legend" id="legend"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Real-world comparisons</h2>
+          <div class="equivs" id="equivs" style="margin-top:16px"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head" style="margin-bottom:0">
+            <div>
+              <h2>Share this footprint</h2>
+              <p class="lead" style="margin-top:6px">The URL stores only your input values, not personal data.</p>
+            </div>
+            <button class="secondary" id="shareBtn" type="button">Copy share URL</button>
+          </div>
+        </div>
+      </section>
+      <section class="panel hidden" id="historyView" style="grid-column:1/-1">
+        <div class="panel-head">
+          <h2>Saved calculations</h2>
+          <div class="actions">
+            <button class="secondary" id="backBtn" type="button">Calculator</button>
+            <button class="secondary" id="clearHistoryBtn" type="button">Clear</button>
+          </div>
+        </div>
+        <div id="historyTable"></div>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
